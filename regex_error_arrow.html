@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Checking</title>
+    <style>
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Password Checking</h2>
+    <form action="">
+        <input type="password" name="" id="password">
+        <button onclick="checkPwd(event)">Check Password</button>
+    </form>
+    <p id="output"></p>
+    <script>
+        const checkPwd = (event) => {
+            try {
+                event.preventDefault();
+                const pwd = document.getElementById('password').value;
+                const regex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*()_+])[A-Za-z0-9!@#$%^&*()_+]{8,16}$/;
+                const result = regex.test(pwd);
+                if (!result) throw new Error('Password must contain at least one uppercase letter, one lowercase letter, one number, one special character, and be between 8 and 16 characters long.');
+                document.getElementById('output').textContent = result;
+            } catch (error) {
+                console.log(error);
+                document.getElementById('output').textContent = error.message;
+                document.getElementById('output').classList.add('error');
+            }
+        }
+    </script>
+</body>
+
+</html>
