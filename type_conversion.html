@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Conversion</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-size: 20px;
+            background-color: wheat;
+            font-family: monospace;
+            margin: 0 auto;
+        }
+
+        button {
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Type Conversion</h1>
+    <form action="">
+        <input type="text" name="" id="val1"> <br>
+        <input type="number" name="" id="val2"> <br>
+        <button onclick="convertAdd(event)">submit</button>
+    </form>
+    <p id="result"></p>
+
+    <script>
+
+        const convertAdd = (event) => {
+            event.preventDefault();
+            const val1 = document.getElementById('val1').value;
+            const val2 = document.getElementById('val2').value;
+            const sum = Number(val1) + Number(val2);
+            document.getElementById('result').textContent = sum;
+        }
+    </script>
+
+</body>
+
+</html>
